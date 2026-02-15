@@ -1,0 +1,108 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Discount + Tax Calculator with Percent-Off Buttons",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Single-screen UI with a labeled original price input, decimal support, and clear validation.",
+      "acceptanceCriteria": [
+        "The screen contains one price input field labeled in English (e.g., \"Original price\").",
+        "The price input accepts decimal values (e.g., 19.99) and prevents obviously invalid input from producing a crash.",
+        "If the input is empty or invalid, the app displays a clear English validation message and does not calculate results."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-screen calculator UI shell and original price input with English label, parsing/validation (handle empty/invalid/negative safely), and state management. Use shadcn-ui form primitives (e.g., Input) to standardize styling and accessibility; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add baseline app styles needed by the screen (layout, typography, spacing) and ensure invalid input/validation text is clearly styled and readable. Keep styles consistent with Tailwind + shadcn-ui variable-driven theming; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Render 10 accessible percent-off controls with exact labels.",
+      "acceptanceCriteria": [
+        "All ten discount controls are visible on the main screen.",
+        "Each control label matches the requested text exactly (including \"% off\").",
+        "The controls are tappable/clickable and accessible (keyboard focusable, visible focus state)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a discount control section rendering exactly 10 buttons/bars labeled: \"10% off\", \"20% off\", \"30% off\", \"40% off\", \"50% off\", \"60% off\", \"70% off\", \"80% off\", \"90% off\", \"95% off\". Ensure keyboard focusability and visible focus styles, and wire selection state. Use shadcn-ui Button (or equivalent shadcn-ui interactive component) for consistent a11y behavior; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Ensure focus-visible styling is clearly visible for discount controls and that the controls read as distinct tappable bars/buttons. Keep styling aligned with the app theme (non-blue/purple); verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Compute and display discounted subtotal, tax amount, and final total when a discount is selected.",
+      "acceptanceCriteria": [
+        "On tapping a discount control, the app calculates discountedSubtotal = originalPrice * (1 - discountRate).",
+        "The app calculates taxAmount = discountedSubtotal * taxRate and finalTotal = discountedSubtotal + taxAmount.",
+        "The UI displays, at minimum, the selected discount, the discounted subtotal, the tax amount, and the final total (all in English labels).",
+        "Results update immediately when a different discount button is tapped."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Implement calculation logic triggered by discount selection: discountedSubtotal, taxAmount, finalTotal. Display results with English labels (selected discount, discounted subtotal, tax amount, final total) and update immediately when the selected discount changes. Guard calculations behind valid inputs (no results on invalid/empty). Use shadcn-ui Card/Separator/Typography patterns as appropriate for structured output; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/money.ts",
+          "operation": "create",
+          "description": "Add small helpers for numeric normalization and consistent currency/number formatting for display (e.g., fixed decimals), used by the results UI to avoid NaN/Infinity display issues."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Optional tax rate (%) input with default 0% that updates totals for the selected discount.",
+      "acceptanceCriteria": [
+        "The screen includes a tax rate percent input labeled in English (e.g., \"Tax rate (%)\").",
+        "Default tax rate is 0% if the user does not enter a value.",
+        "Changing the tax rate updates the final total for the currently selected discount (or on next discount tap) without requiring a page refresh."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a tax rate percent input labeled in English (e.g., \"Tax rate (%)\") with default 0%, parse safely, and incorporate into calculations. Ensure totals update when tax rate changes while a discount is selected (or on next discount tap) without reload. Use shadcn-ui Input and consistent form layout; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply a consistent, distinct non-blue/purple theme with clear interaction states and selected-discount styling.",
+      "acceptanceCriteria": [
+        "The UI uses a consistent palette, type scale, and spacing system across inputs, buttons/bars, and results.",
+        "Discount buttons/bars have clear default/hover/focus/active states and the selected discount is visually indicated.",
+        "Theme is not primarily blue/purple."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define/adjust the global theme using CSS variables used by Tailwind/shadcn-ui (palette, radius, foreground/background, accent) to create a coherent non-blue/purple look (e.g., warm neutrals with green/orange accent). Ensure consistent typography/spacing and clear hover/focus/active states, including a strong selected state for the chosen discount. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout/spacing and selected/active visual indication for the chosen discount control using theme-aligned utility classes and shadcn-ui variants. Ensure interaction states (hover/focus/active) are clear across inputs and buttons; verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

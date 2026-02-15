@@ -1,2 +1,3 @@
-# discount-tax-calculator-with-percent-off-buttons
-Exported from Caffeine project: Discount + Tax Calculator with Percent-Off Buttons
+## Discount + Tax Calculator with Percent-Off Buttons
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

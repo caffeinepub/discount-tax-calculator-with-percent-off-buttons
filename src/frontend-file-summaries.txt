@@ -1,0 +1,6 @@
+{
+  "frontend/src/App.tsx": "Main discount calculator application with price input, tax rate input, 10 discount percentage buttons (10%-95%), and a results card displaying discounted subtotal, tax amount, and final total with proper validation, error handling, and TypeScript null safety checks.",
+  "frontend/src/lib/money.ts": "Utility functions for parsing price strings safely and formatting numbers as USD currency with consistent decimal places.",
+  "frontend/src/index.css": "Global styles with a warm sage green OKLCH color palette for both light and dark modes, enhanced focus states for accessibility, and smooth transitions for interactive elements.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended color tokens mapped to CSS variables, custom border radius values, and typography settings for a cohesive design system."
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T02:09:24.725Z",
+  "summary": "Most calculator requirements appear implemented (single-screen UI with labeled price and tax inputs, discount options array, validation on discount tap, calculations, and a non-blue/purple warm theme). However, the diff also introduces unrequested Internet Identity/auth + actor/query infrastructure and an empty backend actor.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Render discount selection controls as 10 distinct buttons/bars labeled exactly: \"10% off\", \"20% off\", \"30% off\", \"40% off\", \"50% off\", \"60% off\", \"70% off\", \"80% off\", \"90% off\", and \"95% off\".",
+      "reason": "The diff snippet shows only `DISCOUNT_OPTIONS = [10, 20, ...]` but the UI rendering for the buttons (including the exact label text) is truncated, so exact label compliance cannot be verified from the provided evidence.",
+      "evidence": [
+        "frontend/src/App.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "The UI displays, at minimum, the selected discount, the discounted subtotal, the tax amount, and the final total (all in English labels).",
+      "reason": "While calculation functions are shown, the section where results are rendered is not visible due to truncation, so the presence of all required displayed fields/labels cannot be confirmed from the diff excerpt.",
+      "evidence": [
+        "frontend/src/App.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication provider and related identity management hook added/wired into the app.",
+      "reason": "Authentication/Internet Identity is explicitly a non-goal for this calculator, but `InternetIdentityProvider` and `useInternetIdentity` are introduced and used in the app root.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "description": "Actor creation hook with React Query caching/invalidation (authenticated vs anonymous actor).",
+      "reason": "Backend actor/query infrastructure is not requested for a pure frontend calculator and is tied to the non-goal authentication/identity flow.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "Empty Motoko backend canister added (`actor {};`).",
+      "reason": "No backend functionality is requested for the discount/tax calculator; adding a backend file is outside scope.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.63,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/money.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

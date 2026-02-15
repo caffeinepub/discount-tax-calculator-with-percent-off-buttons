@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a simple discount calculator app where a user enters an item price and taps a discount percentage button to see the final total, optionally including tax.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-screen-discount-calculator-ui-that-lets-the-user-enter-an-original-item-price-in-a-blank-text-input-and-clearly-labels-the-field-english-ui-text",
+      "title": "Create a single-screen discount calculator UI that lets the user enter an original item price in a blank text input and clearly labels the field (English UI text).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-discount-selection-controls-as-10-distinct-buttons-bars-labeled-exactly-10-off-20-off-30-off-40-off-50-off-60-off-70-off-80-off-90-off-and-95-off",
+      "title": "Render discount selection controls as 10 distinct buttons/bars labeled exactly: \"10% off\", \"20% off\", \"30% off\", \"40% off\", \"50% off\", \"60% off\", \"70% off\", \"80% off\", \"90% off\", and \"95% off\".",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-when-the-user-clicks-taps-a-discount-button-calculate-and-display-the-discounted-subtotal-and-the-final-total-including-tax",
+      "title": "When the user clicks/taps a discount button, calculate and display the discounted subtotal and the final total including tax.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-optional-tax-rate-input-percent-with-a-sensible-default-0-and-use-it-in-the-total-calculation",
+      "title": "Add an optional tax rate input (percent) with a sensible default (0%), and use it in the total calculation.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-distinct-visual-theme-for-the-app-colors-typography-spacing-button-styles-and-enforce-it-consistently-across-the-single-screen-avoid-a-blue-purple-theme-unless-explicitly-required",
+      "title": "Apply a coherent, distinct visual theme for the app (colors, typography, spacing, button styles) and enforce it consistently across the single screen (avoid a blue/purple theme unless explicitly required).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "UI: price input field (blank text entry) for original item price",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "UI: discount selection buttons/bars for 10%, 20%, 30%, 40%, 50%, 60%, 70%, 80%, 90%, 95% off",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Calculate discounted total when a discount button is tapped and display the result",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Optional: include tax in the total (tax rate input/setting)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Discount + Tax Calculator with Percent-Off Buttons",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,108 @@
+{
+  "kind": "build_request",
+  "title": "Discount + Tax Calculator with Percent-Off Buttons",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-screen discount calculator UI that lets the user enter an original item price in a blank text input and clearly labels the field (English UI text).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "I need an app that I can type in the price of the item ... a blank text screen where I can type in the price of the original item"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The screen contains one price input field labeled in English (e.g., \"Original price\").",
+        "The price input accepts decimal values (e.g., 19.99) and prevents obviously invalid input from producing a crash.",
+        "If the input is empty or invalid, the app displays a clear English validation message and does not calculate results."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Render discount selection controls as 10 distinct buttons/bars labeled exactly: \"10% off\", \"20% off\", \"30% off\", \"40% off\", \"50% off\", \"60% off\", \"70% off\", \"80% off\", \"90% off\", and \"95% off\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "I need to have 10 bars ... 10% off ... 20% off ... 90% off 95% off"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All ten discount controls are visible on the main screen.",
+        "Each control label matches the requested text exactly (including \"% off\").",
+        "The controls are tappable/clickable and accessible (keyboard focusable, visible focus state)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "When the user clicks/taps a discount button, calculate and display the discounted subtotal and the final total including tax.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "when I type in the price of the item and then I click the button that has the percentage off it will show me what the total amount would be with tax hopefully if possible too"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On tapping a discount control, the app calculates discountedSubtotal = originalPrice * (1 - discountRate).",
+        "The app calculates taxAmount = discountedSubtotal * taxRate and finalTotal = discountedSubtotal + taxAmount.",
+        "The UI displays, at minimum, the selected discount, the discounted subtotal, the tax amount, and the final total (all in English labels).",
+        "Results update immediately when a different discount button is tapped."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add an optional tax rate input (percent) with a sensible default (0%), and use it in the total calculation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "with tax hopefully if possible too"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The screen includes a tax rate percent input labeled in English (e.g., \"Tax rate (%)\").",
+        "Default tax rate is 0% if the user does not enter a value.",
+        "Changing the tax rate updates the final total for the currently selected discount (or on next discount tap) without requiring a page refresh."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a coherent, distinct visual theme for the app (colors, typography, spacing, button styles) and enforce it consistently across the single screen (avoid a blue/purple theme unless explicitly required).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI uses a consistent palette, type scale, and spacing system across inputs, buttons/bars, and results.",
+        "Discount buttons/bars have clear default/hover/focus/active states and the selected discount is visually indicated.",
+        "Theme is not primarily blue/purple."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit any files under frontend/src/components/ui (compose these components instead).",
+    "Do not modify files in frontend immutablePaths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx."
+  ],
+  "nonGoals": [
+    "User accounts or authentication (Internet Identity) are not required for this calculator.",
+    "Persisting tax rate or calculation history across sessions is out of scope.",
+    "Multi-item carts, coupons, or additional discount types beyond the specified percent-off buttons are out of scope."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

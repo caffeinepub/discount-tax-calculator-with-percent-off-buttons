@@ -1,0 +1,99 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-screen-discount-calculator-ui-that-lets-the-user-enter-an-original-item-price-in-a-blank-text-input-and-clearly-labels-the-field-english-ui-text",
+      "featureTitle": "Create a single-screen discount calculator UI that lets the user enter an original item price in a blank text input and clearly labels the field (English UI text).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-discount-selection-controls-as-10-distinct-buttons-bars-labeled-exactly-10-off-20-off-30-off-40-off-50-off-60-off-70-off-80-off-90-off-and-95-off",
+      "featureTitle": "Render discount selection controls as 10 distinct buttons/bars labeled exactly: \"10% off\", \"20% off\", \"30% off\", \"40% off\", \"50% off\", \"60% off\", \"70% off\", \"80% off\", \"90% off\", and \"95% off\".",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-when-the-user-clicks-taps-a-discount-button-calculate-and-display-the-discounted-subtotal-and-the-final-total-including-tax",
+      "featureTitle": "When the user clicks/taps a discount button, calculate and display the discounted subtotal and the final total including tax.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/lib/money.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-optional-tax-rate-input-percent-with-a-sensible-default-0-and-use-it-in-the-total-calculation",
+      "featureTitle": "Add an optional tax rate input (percent) with a sensible default (0%), and use it in the total calculation.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-distinct-visual-theme-for-the-app-colors-typography-spacing-button-styles-and-enforce-it-consistently-across-the-single-screen-avoid-a-blue-purple-theme-unless-explicitly-required",
+      "featureTitle": "Apply a coherent, distinct visual theme for the app (colors, typography, spacing, button styles) and enforce it consistently across the single screen (avoid a blue/purple theme unless explicitly required).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
